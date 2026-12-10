@@ -182,6 +182,30 @@ schematics pair an axonometric render with a flat load-path diagram side by side
 
 ---
 
+## PRODUCT UI: THE APPS AND THE STUDIO (2026-12)
+
+Written 2026-12-11 for the BAU Munich demonstrator. The served Design Studio is the source of truth for product UI; where this section and older parts of this README differ (white app canvas, the Aufstockung Assistent kit), this section wins. The code of record is the package `@spatialtimber/ui` in the demonstrator hub (`ui/`); this section describes what it implements. Decisions and the proposal: https://claude.ai/artifact/HZaWet8ENAu8bbXWAvKvLP.
+
+**Theme.** Dark by default: warm near-black panels (`#1E1D1A`), canvas `#1C1B19`, ink `#ECE9E1`, clay a shade lighter (`#E0896B`). The light theme is the token set as it stands above.
+
+**The frame.** A thin top line (lockup, app name, engine state, Home, About, theme). Below it the canvas fills the window between two side panels: inputs on the left, results on the right, each resizable by a grip on its edge and collapsible to a vertical strip with its name. Controls over the canvas float in glass pills (result picker, view switch, zoom, legend chip); a run line floats at the canvas's foot with its message, progress and Stop. The studio's step bar is the studio's own and is not used in the small apps.
+
+**The canvas.** Told apart from the panels by its grid, not by a border: 0.625 m cells at 6 % ink, a 5 m line at 12 %, the minor grid hidden when a cell is under 4 px.
+
+**Plan drawing.** Plans are drawn in metres with three levels of detail by zoom, measured as one 0.625 m cell on screen:
+
+- Below 14 px, apartments: each filled with its type colour (1r `#B85C38`, 2r `#F2A54A`, 3r `#B39129`, 4r `#788C5D`, 5r `#6A9BCC`), a heavy light outline, its id and type in a tag.
+- From 14 px, rooms: each in the colour of its function group, walls light and solid (0.25 m outside, 0.12 m inside), doors cut through with leaf and swing (0.9 m drawn, the entrance 1.0 m in clay), an open kitchen's side dashed, name and area with a dark halo, the apartment outline thin in its type colour.
+- From 40 px, furniture as well: thin round-capped lines at half strength, under walls and labels.
+
+**Room colours (dark).** By function group, solid, mid-dark so walls and labels stay on top: living `#7A5140`, studio `#6B4738`, bedroom `#3E5670`, children `#4F6A88`, kitchen `#56653F`, open kitchen `#62704B`, bathroom `#2F5F62`, WC `#3F6E6E`, corridor `#33312D`, core `#4A4843`, other `#45433E`. They replace the pastel tint at 20 %, whose room types were too alike in lightness to tell apart.
+
+**A measure on the plan.** One measure at a time, at any zoom: each room on the ten-step ramp slate to sand (`#2E3A4C` to `#F4DCA0`, tokens `--st-ramp-0` to `-9`), its value in the room in mono, dark or light ink by the fill; rooms the measure is not about fade to 38 %; over a limit an outline in `#E7A06A`. The ramp replaces the one-hue brown to orange ramp, whose low end vanished into the canvas and whose top collided with clay.
+
+**Left to the studio.** The timber wall build-up (CLT hatch, insulation, cladding), the outside frame and its columns, windows, the daylight hatch, a selected room's dimension chains.
+
+---
+
 ## ICONOGRAPHY
 
 The brand is **vector SVG, hand-built and minimal**. There is no icon font.
