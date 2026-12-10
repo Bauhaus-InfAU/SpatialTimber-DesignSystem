@@ -84,3 +84,32 @@
 
 /* card surface */
 .st-card{ background:var(--st-card); border:1px solid var(--st-line); border-radius:var(--st-r-md); }
+
+/* ------------------------------------------------------------------
+   Plan drawing — the apps and the studio (added 2026-12-11)
+   Martin's choices of 2026-12-11: room colours by function group and
+   the measure ramp slate → sand. The dark values are the default (the
+   apps and the studio run dark); the light block is the same groups,
+   lighter, not yet reviewed. Implemented in the hub's @spatialtimber/ui
+   (ui/src/styles/plan.css), which is the code of record.
+   ------------------------------------------------------------------ */
+:root{
+  --st-plan-living:#E2BBA6; --st-plan-studio:#D9AE97;
+  --st-plan-bedroom:#B9CBE0; --st-plan-children:#D2DFEE;
+  --st-plan-kitchen:#CBD5B5; --st-plan-open-kitchen:#DAE1C9;
+  --st-plan-bathroom:#A9CFCC; --st-plan-wc:#C3DDDA;
+  --st-plan-corridor:#EEEAE1; --st-plan-core:#CFC8BA; --st-plan-other:#E3DACC;
+  /* apartment types 1–5 rooms */
+  --st-type-1r:#B85C38; --st-type-2r:#F2A54A; --st-type-3r:#B39129; --st-type-4r:#788C5D; --st-type-5r:#6A9BCC;
+  /* measure ramp, low → high */
+  --st-ramp-0:#2E3A4C; --st-ramp-1:#3A4A5C; --st-ramp-2:#4F5A63; --st-ramp-3:#6A6A62; --st-ramp-4:#867A5E;
+  --st-ramp-5:#A38A58; --st-ramp-6:#BE9A50; --st-ramp-7:#D7AB4C; --st-ramp-8:#E8C270; --st-ramp-9:#F4DCA0;
+  --st-plan-over:#E7A06A;
+}
+:root[data-theme="dark"]{
+  --st-plan-living:#7A5140; --st-plan-studio:#6B4738;
+  --st-plan-bedroom:#3E5670; --st-plan-children:#4F6A88;
+  --st-plan-kitchen:#56653F; --st-plan-open-kitchen:#62704B;
+  --st-plan-bathroom:#2F5F62; --st-plan-wc:#3F6E6E;
+  --st-plan-corridor:#33312D; --st-plan-core:#4A4843; --st-plan-other:#45433E;
+}
