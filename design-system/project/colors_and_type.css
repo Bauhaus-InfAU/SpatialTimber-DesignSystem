@@ -86,30 +86,77 @@
 .st-card{ background:var(--st-card); border:1px solid var(--st-line); border-radius:var(--st-r-md); }
 
 /* ------------------------------------------------------------------
-   Plan drawing — the apps and the studio (added 2026-12-11)
-   Martin's choices of 2026-12-11: room colours by function group and
-   the measure ramp slate → sand. The dark values are the default (the
-   apps and the studio run dark); the light block is the same groups,
-   lighter, not yet reviewed. Implemented in the hub's @spatialtimber/ui
-   (ui/src/styles/plan.css), which is the code of record.
+   Plan drawing: the apps and the studio (updated 2026-12-11, evening)
+   Martin's choices of 2026-12-11 on the design canvas
+   (https://claude.ai/artifact/HZaWet8ENAu8bbXWAvKvLP): rooms by function
+   group, apartment types in the old demonstrator's pastels, the measure
+   ramp oat to clay, the core in clay. Copied from the hub's
+   @spatialtimber/ui (ui/src/styles/plan.css), the code of record; how
+   every element is drawn at every zoom level: docs/plan-drawing.md.
    ------------------------------------------------------------------ */
 :root{
-  --st-plan-living:#E2BBA6; --st-plan-studio:#D9AE97;
-  --st-plan-bedroom:#B9CBE0; --st-plan-children:#D2DFEE;
-  --st-plan-kitchen:#CBD5B5; --st-plan-open-kitchen:#DAE1C9;
-  --st-plan-bathroom:#A9CFCC; --st-plan-wc:#C3DDDA;
-  --st-plan-corridor:#EEEAE1; --st-plan-core:#CFC8BA; --st-plan-other:#E3DACC;
-  /* apartment types 1–5 rooms */
-  --st-type-1r:#B85C38; --st-type-2r:#F2A54A; --st-type-3r:#B39129; --st-type-4r:#788C5D; --st-type-5r:#6A9BCC;
-  /* measure ramp, low → high */
-  --st-ramp-0:#2E3A4C; --st-ramp-1:#3A4A5C; --st-ramp-2:#4F5A63; --st-ramp-3:#6A6A62; --st-ramp-4:#867A5E;
-  --st-ramp-5:#A38A58; --st-ramp-6:#BE9A50; --st-ramp-7:#D7AB4C; --st-ramp-8:#E8C270; --st-ramp-9:#F4DCA0;
-  --st-plan-over:#E7A06A;
+  --st-plan-living: #E2BBA6;
+  --st-plan-studio: #D9AE97;
+  --st-plan-bedroom: #B9CBE0;
+  --st-plan-children: #D2DFEE;
+  --st-plan-kitchen: #CBD5B5;
+  --st-plan-open-kitchen: #DAE1C9;
+  --st-plan-bathroom: #A9CFCC;
+  --st-plan-wc: #C3DDDA;
+  --st-plan-corridor: #EEEAE1;
+  --st-plan-core: color-mix(in srgb, var(--st-clay) 18%, var(--st-canvas));
+  --st-plan-other: #E3DACC;
+  --st-type-1r: #EBC9B7;
+  --st-type-2r: #D97757;
+  --st-type-3r: #788C5D;
+  --st-type-4r: #6A9BCC;
+  --st-type-5r: #CF9F52;
+  --st-ramp-0: #EAD9C6;
+  --st-ramp-1: #E6CCB7;
+  --st-ramp-2: #E2BEA7;
+  --st-ramp-3: #DEB198;
+  --st-ramp-4: #DAA389;
+  --st-ramp-5: #D59679;
+  --st-ramp-6: #D1886A;
+  --st-ramp-7: #CD7B5B;
+  --st-ramp-8: #C96D4B;
+  --st-ramp-9: #C5603C;
+  --st-plan-over: var(--st-ink);
+  --st-plan-wall: var(--st-ink);
+  --st-plan-swing: var(--st-gray);
+  --st-plan-entrance: var(--st-clay-dark);
+  --st-plan-furniture: color-mix(in srgb, var(--st-ink) 82%, transparent);
+  --st-plan-furniture-fill: color-mix(in srgb, var(--st-ink) 9%, transparent);
+  --st-plan-label: var(--st-ink-2);
+  --st-plan-area: var(--st-gray);
+  --st-plan-halo: rgba(250, 249, 245, .7);
+  --st-plan-dim-line: rgba(20, 20, 19, .42);
+  --st-plan-dim-text: rgba(20, 20, 19, .74);
+  --st-grid-minor: rgba(20, 20, 19, .07);
+  --st-grid-major: rgba(20, 20, 19, .14);
+  --st-plan-surface: #FFFFFF;
+  --st-plan-glass: var(--st-ink);
+  --st-plan-free: var(--st-clay);
+  --st-plan-selected: var(--st-clay);
+  --st-plan-fade: .38;
 }
 :root[data-theme="dark"]{
-  --st-plan-living:#7A5140; --st-plan-studio:#6B4738;
-  --st-plan-bedroom:#3E5670; --st-plan-children:#4F6A88;
-  --st-plan-kitchen:#56653F; --st-plan-open-kitchen:#62704B;
-  --st-plan-bathroom:#2F5F62; --st-plan-wc:#3F6E6E;
-  --st-plan-corridor:#33312D; --st-plan-core:#4A4843; --st-plan-other:#45433E;
+  --st-plan-living: #7A5140;
+  --st-plan-studio: #6B4738;
+  --st-plan-bedroom: #3E5670;
+  --st-plan-children: #4F6A88;
+  --st-plan-kitchen: #56653F;
+  --st-plan-open-kitchen: #62704B;
+  --st-plan-bathroom: #2F5F62;
+  --st-plan-wc: #3F6E6E;
+  --st-plan-corridor: #33312D;
+  --st-plan-other: #45433E;
+  --st-plan-halo: rgba(20, 19, 17, .55);
+  --st-plan-label: #E6E2D9;
+  --st-plan-area: #C9C4BA;
+  --st-plan-dim-line: rgba(236, 233, 225, .42);
+  --st-plan-dim-text: rgba(236, 233, 225, .74);
+  --st-grid-minor: rgba(236, 233, 225, .07);
+  --st-grid-major: rgba(236, 233, 225, .14);
+  --st-plan-surface: #2A2925;
 }

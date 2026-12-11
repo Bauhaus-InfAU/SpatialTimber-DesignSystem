@@ -192,21 +192,24 @@ Written 2026-12-11 for the BAU Munich demonstrator. The served Design Studio is 
 
 **The canvas.** Told apart from the panels by its grid, not by a border: 0.625 m cells at 6 % ink, a 5 m line at 12 %, the minor grid hidden when a cell is under 4 px.
 
-**Plan drawing.** Plans are drawn in metres with three levels of detail by zoom, measured as one 0.625 m cell on screen:
+**Plan drawing.** Plans are drawn in metres with four levels of detail by zoom, measured as one 0.625 m cell on screen; every element at every level is specified in [docs/plan-drawing.md](docs/plan-drawing.md) (updated 2026-12-11, evening):
 
-- Below 14 px, apartments: each filled with its type colour (1r `#B85C38`, 2r `#F2A54A`, 3r `#B39129`, 4r `#788C5D`, 5r `#6A9BCC`), a heavy light outline, its id and type in a tag.
-- From 14 px, rooms: each in the colour of its function group, walls light and solid (0.25 m outside, 0.12 m inside), doors cut through with leaf and swing (0.9 m drawn, the entrance 1.0 m in clay), an open kitchen's side dashed, name and area with a dark halo, the apartment outline thin in its type colour.
-- From 40 px, furniture as well: thin round-capped lines at half strength, under walls and labels.
+- Below 14 px, level 0, apartments: each in its type colour at 55 % (the old demonstrator's pastels: 1r `#EBC9B7`, 2r `#D97757`, 3r `#788C5D`, 4r `#6A9BCC`, 5r `#CF9F52`) with a 1.5 px outline on the walls' centre lines, type and area at its centre; the core in clay with its stair and lift; entrances as a gap in the outline with a clay sill and an arrow.
+- From 14 px, level 1, rooms: each in the colour of its function group, walls solid by kind (facade 0.35 m, apartment boundary 0.25 m, inner 0.15 m), corners exact; windows as openings with two glass lines; doors through the whole wall with leaf and swing (0.9 m drawn, the entrance 1.0 m in clay with its arrow); where two rooms touch with no wall a dashed line and no door; name and area with a halo.
+- From 40 px, level 2, furniture: the engine's furniture library as ink lines over a light wash, scores in the labels; walls still solid.
+- From 80 px, level 3, detail: the studio's construction drawing, the walls' build-up (CLT hatched, the facade's insulation with its wave and its cladding), the 0.625 m grid as ticks on the rooms' faces, one heavy cut line round all walls, windows cut through their frames, line weights growing with the zoom, labels 1.35 times larger.
 
-**Room colours (dark).** By function group, solid, mid-dark so walls and labels stay on top: living `#7A5140`, studio `#6B4738`, bedroom `#3E5670`, children `#4F6A88`, kitchen `#56653F`, open kitchen `#62704B`, bathroom `#2F5F62`, WC `#3F6E6E`, corridor `#33312D`, core `#4A4843`, other `#45433E`. They replace the pastel tint at 20 %, whose room types were too alike in lightness to tell apart.
+**Dynamic zoom.** One level for the whole canvas, chosen from the zoom with a 10 % band round each threshold so it does not flicker; the new level fades in over 0.18 s. Inside a level the geometry scales and lines and text keep their screen size, except at level 3, whose weights grow with the zoom as in the studio.
 
-**A measure on the plan.** One measure at a time, at any zoom: each room on the ten-step ramp slate to sand (`#2E3A4C` to `#F4DCA0`, tokens `--st-ramp-0` to `-9`), its value in the room in mono, dark or light ink by the fill; rooms the measure is not about fade to 38 %; over a limit an outline in `#E7A06A`. The ramp replaces the one-hue brown to orange ramp, whose low end vanished into the canvas and whose top collided with clay.
+**Room colours (dark).** By function group, solid, mid-dark so walls and labels stay on top: living `#7A5140`, studio `#6B4738`, bedroom `#3E5670`, children `#4F6A88`, kitchen `#56653F`, open kitchen `#62704B`, bathroom `#2F5F62`, WC `#3F6E6E`, corridor `#33312D`, core in clay (`#3E2C24`), other `#45433E`.
+
+**A measure on the plan.** An overlay, not a level: one measure at a time over level 1, 2 or 3, each room on the ten-step ramp oat to clay (`#EAD9C6` to `#C5603C`, tokens `--st-ramp-0` to `-9`), its value in the room, dark or light ink by the fill; rooms the measure is not about fade to 38 %.
 
 **Project identity on the About sheet.** Every app has one About sheet, and it is the only place people are named. It shows the project's title, a link to the project page, one card per research partner with its chair linked to the chair's website and its authors with their roles (TU Dresden, Chair of Structural Design, lead; Bauhaus-Universität Weimar, InfAU), the practice partner (GWG München), the duration, the tool's lead author and co-authors, the coordination and the supervision, the funding line with the Zukunft Bau and BMWSB logos, and the version. The data sits in `PROJECT` and `toolCredits()` in `@spatialtimber/ui`; confirmed by Martin on 2026-12-11.
 
 **Version.** A date, not a number: `YYYY.MM.DD` of the build (CalVer), shown at the foot of About; "dev" when not built.
 
-**Left to the studio.** The timber wall build-up (CLT hatch, insulation, cladding), the outside frame and its columns, windows, the daylight hatch, a selected room's dimension chains.
+**Left to the studio.** The outside frame and its columns, the daylight hatch, a selected room's dimension chains.
 
 ---
 
