@@ -64,6 +64,12 @@ rooms, PlanWalls (level 3: the windows' paper as `under`), PlanOpenSides, PlanCo
 - Do not show level 3 elements below 80 px a cell, nor furniture below 40.
 - Do not scale lines or text with the zoom, except level 3's planWeights.
 
+## App exceptions
+
+Deviations decided by Martin for one app only. Every other app follows the levels above.
+
+- Furnisher (Martin, 2026-12-11): draws only levels 2 and 3. Furniture is shown at every zoom, and zooming out stops at the whole plan, so levels 0 and 1 never appear in this app. Every other rule of levels 2 and 3 applies as written.
+
 ## Open
 
 - Martin (2026-12-11): the apartment partition walls are to be a bit thicker than the inner walls. The package already draws them at 0.25 m against 0.15 m; the studio draws all inner walls the same and will be asked. How a 0.25 m boundary wall is built up at level 3 (one panel, or two panels with acoustic insulation) is not decided: until then one panel.
