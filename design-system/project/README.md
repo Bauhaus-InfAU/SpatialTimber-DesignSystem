@@ -192,12 +192,12 @@ Written 2026-12-11 for the BAU Munich demonstrator. The served Design Studio is 
 
 **The canvas.** Told apart from the panels by its grid, not by a border: 0.625 m cells at 6 % ink, a 5 m line at 12 %, the minor grid hidden when a cell is under 4 px.
 
-**Plan drawing.** Plans are drawn in metres with four levels of detail by zoom, measured as one 0.625 m cell on screen; every element at every level is specified in [docs/plan-drawing.md](docs/plan-drawing.md) (updated 2026-12-11, evening):
+**Plan drawing.** Plans are drawn in metres with levels of detail by zoom (0, 1 and 3; level 2 by choice), measured as one 0.625 m cell on screen; every element at every level is specified in [docs/plan-drawing.md](docs/plan-drawing.md) (updated 2026-12-11, evening):
 
 - Below 14 px, level 0, apartments: each in its type colour at 55 % (the old demonstrator's pastels: 1r `#EBC9B7`, 2r `#D97757`, 3r `#788C5D`, 4r `#6A9BCC`, 5r `#CF9F52`) with a 1.5 px outline on the walls' centre lines, type and area at its centre; the core in clay with its stair and lift; entrances as a gap in the outline with a clay sill and an arrow.
 - From 14 px, level 1, rooms: each in the colour of its function group, walls solid by kind (facade 0.35 m, apartment boundary 0.25 m, inner 0.15 m), corners exact; windows as openings with two glass lines; doors through the whole wall with leaf and swing (0.9 m drawn, the entrance 1.0 m in clay with its arrow); where two rooms touch with no wall a dashed line and no door; name and area with a halo.
-- From 40 px, level 2, furniture: the engine's furniture library as ink lines over a light wash, scores in the labels; walls still solid.
-- From 80 px, level 3, detail: the studio's construction drawing, the walls' build-up (CLT hatched, the facade's insulation with its wave and its cladding), the 0.625 m grid as ticks on the rooms' faces, one heavy cut line round all walls, windows cut through their frames, line weights growing with the zoom, labels 1.35 times larger.
+- Level 2, furniture: the engine's furniture library as ink lines over a light wash, scores in the labels, walls still solid; not reached by zoom, drawn by an app that shows furniture when zoomed out (the Furnisher).
+- From 40 px, level 3, detail, as in the studio (updated 2026-12-12): the furniture and the studio's construction drawing, the walls' build-up (CLT hatched, the facade's insulation with its wave and its cladding, a boundary wall's CLT between two dotted fire linings, a proposal), the 0.625 m grid as ticks on the rooms' faces, one heavy cut line round all walls, windows cut through their frames, line weights growing with the zoom, labels 1.35 times larger.
 
 **Dynamic zoom.** One level for the whole canvas, chosen from the zoom with a 10 % band round each threshold so it does not flicker; the new level fades in over 0.18 s. Inside a level the geometry scales and lines and text keep their screen size, except at level 3, whose weights grow with the zoom as in the studio.
 

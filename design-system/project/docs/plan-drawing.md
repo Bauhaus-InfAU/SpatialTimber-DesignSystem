@@ -10,16 +10,16 @@ Written for the app sessions that draw plans with @spatialtimber/ui. Generated f
 | --- | --- | --- | --- | --- |
 | 0 | Apartments | below 14 px a cell | below 22 px a metre | The floor as apartments: no wall thickness, no rooms. |
 | 1 | Rooms | 14 px a cell | 22 px a metre | Rooms in their colours, walls solid by kind, windows, doors, labels. |
-| 2 | Furniture | 40 px a cell | 64 px a metre | Level 1 plus the furniture, free areas and scores; walls still solid. |
-| 3 | Detail | 80 px a cell | 128 px a metre | The construction drawing: the walls' build-up, the windows cut through their frames, the grid ticks, finer doors and furniture. |
+| 2 | Furniture | by choice, not by zoom |  | Level 1 plus the furniture, free areas and scores; walls still solid. The zoom goes from level 1 straight to level 3; level 2 is for an app that shows furniture below 40 px a cell (App exceptions). |
+| 3 | Detail | 40 px a cell | 64 px a metre | The furniture and the construction drawing, as the studio from 40 px: the walls' build-up, the windows cut through their frames, the grid ticks, finer doors and furniture. |
 
 ## Dynamic zoom across the levels
 
-- The level follows the zoom: planDetail(cellPx, prev) with cellPx = 0.625 m on screen in px; thresholds PLAN_ZOOM_PX = { rooms: 14, furniture: 40, detail: 80 }. One level for the whole canvas, never per element.
+- The level follows the zoom: planDetail(cellPx, prev) with cellPx = 0.625 m on screen in px; thresholds PLAN_ZOOM_PX = { rooms: 14, furniture: 40, detail: 40 } (Martin, 2026-12-12: level 3 starts where the studio draws its build-up, so the zoom goes 0, 1, 3). One level for the whole canvas, never per element.
 - Hysteresis: pass the level shown now as `prev`; within 10 % of a threshold the level stays, so the plan does not flicker while zooming.
 - Changing level: the new level's group is keyed by its level and carries the class st-lod, a 0.18 s fade in (none with prefers-reduced-motion). No other animation while zooming.
 - Inside a level the geometry scales with the zoom (SVG in metres) and lines and text do not: every stroke is in screen px with non-scaling-stroke, every text size is PLAN_TEXT_PX times planK(cellPx).
-- Level 3 is the only level whose line weights grow with the zoom, after the studio: planWeights(ppm) gives cut 1.4 + 0.006 ppm, div 0.42 + 0.0019 ppm, light 0.35 + 0.00125 ppm px (2.17, 0.66, 0.51 px at 128 px a metre). The CLT hatch is max(3 px, 0.03 m) apart; the insulation's wave has the band's thickness as its period.
+- Level 3 is the only level whose line weights grow with the zoom, after the studio: planWeights(ppm) gives cut 1.4 + 0.006 ppm, div 0.42 + 0.0019 ppm, light 0.35 + 0.00125 ppm px (1.78, 0.54, 0.43 px at 64 px a metre; 2.17, 0.66, 0.51 at 128). The CLT hatch is max(3 px, 0.03 m) apart; the insulation's wave has the band's thickness as its period.
 - The canvas grid: 0.625 m cells, a stronger line every 2.50 m; the minor grid hides below 4 px a cell (PLAN_ZOOM_PX.minorGrid).
 - A measure shown (Measure) is an overlay, not a level: it recolours the rooms of level 1, 2 or 3 and leaves everything else as the level draws it. At level 0 no measure is shown.
 
@@ -35,8 +35,8 @@ Weights at level 3: cut, div and light are planWeights(ppm).
 | Core | clay 18 % over the canvas, 1.5 px clay outline, the core's plan in clay | the core's plan, no outline (the walls round it) | as level 1 | as level 1 | PlanCore (corePlan): stair-wrap or twin-lift by proportion; runs 0.8 px at 75 %, shaft 1.6 px, cab cross 0.8 px at 50 %, doors cut 3 px in the canvas colour, walking line 0.8 px dashed 5 4 from a dot |
 | Rooms | not drawn | filled in the function group's colour, no outline | as level 1 | as level 1 | st-plan-room data-room = roomGroup(type); ROOM_COLOUR_DARK / _LIGHT |
 | Apartment with no interior yet | as any apartment | hatched -45 degrees in 16 % ink over the canvas, its id in a pill, type and area | as level 1 | as level 1 | PlanEmpty |
-| Walls | none (centre lines only, the apartments' outlines) | solid shapes in the wall colour (ink), no line inside; thickness by kind: facade 0.35 m, apartment boundary 0.25 m, inner 0.15 m, each from the room's face outward; corners exact | as level 1 | the build-up: CLT panels hatched 45 degrees (#BFB6A6 on card, outline #45423D at div), the facade's insulation white with its wave (light) and the cladding a light band (#E9E3D9, outline at div), one heavy cut line round them all (ink, cut) turning at every jamb | PlanWalls (solid), PlanWalls detail="buildup" k openings (level 3); planWalls, wallLayers, wallOutline, WALL_M, WALL_BUILDUP_M |
-| Wall thickness | none | facade 0.35, boundary 0.25 (to the next apartment, the corridor, the core), inner 0.15 | same | facade: panel 0.15, insulation 0.15, cladding 0.05; boundary and inner: one panel of their thickness | wallThickness(kind); kinds from kindFromRuns(case walls) or the probe |
+| Walls | none (centre lines only, the apartments' outlines) | solid shapes in the wall colour (ink), no line inside; thickness by kind: facade 0.35 m, apartment boundary 0.25 m, inner 0.15 m, each from the room's face outward; corners exact | as level 1 | the build-up: CLT panels hatched 45 degrees (#BFB6A6 on card, outline #45423D at div), the facade's insulation white with its wave (light) and the cladding a light band (#E9E3D9, outline at div), a boundary wall's two fire linings dotted (#9C9282 dots on #F3EEE6, outline at div), one heavy cut line round them all (ink, cut) turning at every jamb | PlanWalls (solid), PlanWalls detail="buildup" k openings (level 3); planWalls, wallLayers, wallOutline, WALL_M, WALL_BUILDUP_M |
+| Wall thickness | none | facade 0.35, boundary 0.25 (to the next apartment, the corridor, the core), inner 0.15 | same | facade: panel 0.15, insulation 0.15, cladding 0.05; boundary (party, corridor, core): fire lining 0.05, panel 0.15, fire lining 0.05, symmetric; inner: one panel 0.15 | wallThickness(kind); kinds from kindFromRuns(case walls) or the probe |
 | Grid ticks | none | none | none | at every 0.625 m grid point along a walled room face, a short line across the face 0.045 m into the room and into the panel; none on an open side or in an opening; #BFB6A6 at div | PlanWalls buildup ticks (gridTicks), gridOrigin = the canvas grid's origin |
 | Open side (rooms touching, no wall) | none | dashed gray line 1.1 px, dash 4 3; no wall, no door | as level 1 | as level 1 | PlanOpenSides (openSides); skip doors with onOpenSide |
 | Windows | none | an opening in the canvas colour through the facade, two glass lines 0.8 px at 40 % and 60 % of the depth; 1.50 m, 1.00 m in kitchens, baths and WCs | as level 1 | cut at 1.1 m through the window: the opening tinted (ink 12 % over the canvas), the frame at each jamb (0.07 m wide, 0.09 m deep from the panel's outer face, ink 45 % over the canvas, outlined in ink at div), the glass between at div but at least 1.1 px, the inside sill board, the frame's bottom member and the outside sill seen below (#45423D at light); the paper drawn under the cut | PlanWindow (plain), PlanWindow detail="cut" k part (level 3; part="paper" inside PlanWalls under, part="lines" after); windowShape, windowDetail, PLAN_WINDOW_M, windowWidth |
@@ -58,10 +58,10 @@ rooms, PlanWalls (level 3: the windows' paper as `under`), PlanOpenSides, PlanCo
 ## Never
 
 - Do not draw furniture, cores, stairs or doors by hand: use the components and the engine's geometry.
-- Do not invent wall build-ups: a boundary or inner wall is one panel; the facade is panel, insulation, cladding. Panel joints (seams), load-bearing versus light walls and railings are not drawn until an engine supplies them.
+- Do not invent wall build-ups: an inner wall is one panel; a boundary wall is a panel between two fire linings; the facade is panel, insulation, cladding. Panel joints (seams), load-bearing versus light walls and railings are not drawn until an engine supplies them.
 - Do not draw a wall, a door or a window on an open side.
 - Do not use colours outside the tokens (styles/tokens.css, styles/plan.css); no new line widths.
-- Do not show level 3 elements below 80 px a cell, nor furniture below 40.
+- Do not show level 3 elements or furniture below 40 px a cell (except an app listed under App exceptions).
 - Do not scale lines or text with the zoom, except level 3's planWeights.
 
 ## App exceptions
@@ -72,5 +72,4 @@ Deviations decided by Martin for one app only. Every other app follows the level
 
 ## Open
 
-- Martin (2026-12-11): the apartment partition walls are to be a bit thicker than the inner walls. The package already draws them at 0.25 m against 0.15 m; the studio draws all inner walls the same and will be asked. How a 0.25 m boundary wall is built up at level 3 (one panel, or two panels with acoustic insulation) is not decided: until then one panel.
-- The threshold of level 3 (80 px a cell) is the design system's proposal; the studio draws its build-up from 40.
+- Boundary wall build-up (proposal, Martin 2026-12-12: 'some additional layer around the load-bearing structure ... some fire protection'): the 0.15 m CLT panel between two 0.05 m fire linings (gypsum fibre boards, the encapsulation between two fire compartments), dotted, so 0.25 m in all and read the same from either side. The panel lines up with the inner walls' and the facade's panels; the linings run unbroken past an inner wall and stop at the facade's panel. Thicknesses to be checked with the engineers.
