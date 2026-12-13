@@ -207,6 +207,12 @@ Written 2026-12-11 for the BAU Munich demonstrator. The served Design Studio is 
 
 **Project identity on the About sheet.** Every app has one About sheet, and it is the only place people are named. It shows the project's title, a link to the project page, one card per research partner with its chair linked to the chair's website and its authors with their roles (TU Dresden, Chair of Structural Design, lead; Bauhaus-Universität Weimar, InfAU), the practice partner (GWG München), the duration, the tool's lead author and co-authors, the coordination and the supervision, the funding line with the Zukunft Bau and BMWSB logos, and the version. The data sits in `PROJECT` and `toolCredits()` in `@spatialtimber/ui`; confirmed by Martin on 2026-12-11.
 
+**Every tool's template (2026-12-13).** Three parts in every tool, approved by Martin on the design canvas and specified in [docs/tool-template.md](docs/tool-template.md):
+
+- Start over in the header returns the tool to its opening state; it asks first only while work would be lost.
+- About is one compact sheet with folds (Project links, Research team, Project, Funding); every live link has a QR code shown over the sheet, and a link without an address stays "coming".
+- How it works is a page in seven sections filled from one content format per tool, its diagrams in the diagram language E4: technical line, square boxes in one weight, the key element outlined in clay, links curved where they change height, open line-drawn arrowheads, Inter only.
+
 **Version.** A date, not a number: `YYYY.MM.DD` of the build (CalVer), shown at the foot of About; "dev" when not built.
 
 **Left to the studio.** The outside frame and its columns, the daylight hatch, a selected room's dimension chains.
@@ -270,6 +276,7 @@ the fallback. SVG never needs a dependency.
 | `ui_kits/aufstockung-assistent/` | UI kit — the Aufstockung Assistent app (index.html + JSX components) |
 | `ui_kits/component-library/` | Reusable component patterns (`index.html`) |
 | `slides/` | Sample deck slides (deck-stage.js + index.html) and per-type slide files |
+| `docs/tool-template.md` | Start over, About with links and QR, How it works, the diagram language E4 |
 | `docs/handover/glyph-plan-options.html` | Glyph exploration (reference) |
 
 ### UI kits
